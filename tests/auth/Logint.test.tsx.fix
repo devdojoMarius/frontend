@@ -1,0 +1,140 @@
+import '../__mocks__/i18next';
+import { mockUseNavigate } from '../__mocks__/react-router-dom.ts';
+import {
+  mockSetUser,
+  mockSignInWithPassword,
+} from '../__mocks__/supabaseLogin';
+import { BrowserRouter } from 'react-router-dom';
+import LoginPage from '../../src/page/LoginPage';
+import { cleanup, render, screen } from '@testing-library/react';
+import { afterEach, beforeEach, describe, expect, it, test } from 'vitest';
+import userEvent from '@testing-library/user-event';
+
+const renderComponent = (): void => {
+  render(
+    <BrowserRouter>
+      <LoginPage />
+    </BrowserRouter>,
+  );
+};
+beforeEach(() => {
+  mockSignInWithPassword.mockReset();
+  mockSetUser.mockReset();
+});
+
+afterEach(() => {
+  cleanup();
+});
+
+describe('Test Login', () => {
+  it('renders login form with the input', () => {
+    renderComponent();
+
+    const formInput = screen.getByRole('form');
+    const emailInput = screen.getByLabelText('label.email');
+    const passwordInput = screen.getByLabelText('label.password');
+    const submitButton = screen.getByRole('button');
+
+    expect(formInput).toBeDefined();
+    expect(emailInput).toBeDefined();
+    expect(passwordInput).toBeDefined();
+    expect(submitButton).toBeDefined();
+  });
+
+  it('can login', async () => {
+    mockSignInWithPassword.mockResolvedValue({
+      data: { user: null },
+    });
+    renderComponent();
+
+    const user = userEvent.setup();
+
+    await user.click(screen.getByLabelText('label.email'));
+    await user.paste('test@example.com');
+
+    await user.click(screen.getByLabelText('label.password'));
+    await user.paste('Password123!');
+    await user.click(screen.getByRole('button'));
+
+    expect(mockSignInWithPassword).toHaveBeenCalledTimes(1);
+    expect(mockSignInWithPassword).toHaveBeenCalledWith({
+      email: 'test@example.com',
+      password: 'Password123!',
+    });
+
+    expect(mockUseNavigate).toHaveBeenCalledWith(0);
+  });
+
+  test.each([
+    ['label.email', '', 'error.email.required'],
+    ['label.email', 'test', 'error.email.invalidType'],
+  ])(
+    'input %s with with value %s display error message %s',
+    async (labelText, value, errorMessage) => {
+      const user = userEvent.setup();
+
+      renderComponent();
+
+      await user.click(screen.getByLabelText(labelText));
+      await user.paste(value);
+
+      await user.click(screen.getByRole('button'));
+
+      expect(screen.getByText(errorMessage)).toBeDefined();
+    },
+  );
+
+  it('password is required', async () => {
+    const user = userEvent.setup();
+    renderComponent();
+
+    await user.click(screen.getByLabelText('label.email'));
+    await user.paste('test@example.com');
+
+    await user.click(screen.getByRole('button'));
+
+    expect(screen.getByText('error.password.required')).toBeDefined();
+  });
+
+  test.each([
+    [
+      'invalid_credentials',
+      'WeakPassword',
+      'Weak Password',
+      'error.login.invalidCredentials',
+    ],
+    [
+      'other_error',
+      'AuthRetryableFetchError',
+      'AuthRetryableFetchError',
+      'error.supabase.connection',
+    ],
+    ['other_error', 'OtherError', 'Other Error', 'error.login.defaultError'],
+  ])(
+    'supabase returns error cod %s',
+    async (code, name, message, errorMessage) => {
+      const user = userEvent.setup();
+
+      mockSignInWithPassword.mockResolvedValue({
+        data: { user: null },
+        error: {
+          code: code,
+          name: name,
+          message: message,
+        },
+      });
+
+      renderComponent();
+
+      await user.click(screen.getByLabelText('label.email'));
+      await user.paste('test@example.com');
+
+      await user.click(screen.getByLabelText('label.password'));
+      await user.paste('Password123!');
+
+      await user.click(screen.getByRole('button'));
+
+      expect(screen.getByText(errorMessage)).toBeDefined();
+    },
+  );
+});

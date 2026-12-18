@@ -1,0 +1,11 @@
+import { vi } from 'vitest';
+
+export const mockUseQuery = vi.fn();
+
+vi.mock('@apollo/client', async () => {
+  const actual = await vi.importActual('@apollo/client');
+  return {
+    ...actual,
+    useQuery: mockUseQuery,
+  };
+});

@@ -1,0 +1,510 @@
+{
+  "admin": {
+    "compiler": {
+      "cpu": "CPU: {{cpuUsagePercent}}% mit {{cpuCores}} Kernen",
+      "infobox": {
+        "add": "Compiler können hinzugefügt werden. Weitere Informationen findest du in der",
+        "add_link": "Compiler-Dokumentation",
+        "implement": "Anleitungen zur Entwicklung neuer Compiler findest du hier:",
+        "implement_link": "Implementierungsanleitung für einen neuen Compiler"
+      },
+      "lastUpdated_one": "Zuletzt aktualisiert vor {{count}} Sekunde",
+      "lastUpdated_other": "Zuletzt aktualisiert vor {{count}} Sekunden",
+      "ram": "RAM: {{memoryUsage}}% von {{memoryTotal}} MB",
+      "taskProcessed": " Tasks verarbeitet"
+    },
+    "overview": {
+      "userManagement": {
+        "description": "Verwalte alle Benutzer, ändere Rollen und berechtigungen der Benutzer bei Bedarf",
+        "title": "User Management"
+      },
+      "compiler": {
+        "description": "Übersicht über die Compiler-Statusinformationen",
+        "title": "Compiler Status"
+      },
+      "docs": {
+        "description": "Öffnet die technische Dokumentation auf GitLab Pages",
+        "title": "Entwicklerdokumentation"
+      },
+      "gitlab": {
+        "description": "GitLab-Repository öffnen",
+        "title": "GitLab-Repository"
+      },
+      "programmingLanguage": {
+        "description": "Verwalte alle verfügbaren Programmiersprachen und füge neue hinzu",
+        "title": "Programmiersprachen"
+      },
+      "title": "Administrationsbereich"
+    },
+    "programmingLanguage": {
+      "create": "Neue Sprache erstellen",
+      "missingCompilerWarning": "Für folgende aktive Sprachen ist noch kein Compiler konfiguriert: {{languages}}. Bitte konfigurieren Sie einen passenden Compiler.",
+      "dialog": {
+        "active": "Die Sprache ist sichtbar",
+        "close": "Schließen",
+        "create": {
+          "compilerHint": "Hinweis: Denken Sie daran, für diese neue Sprache anschließend einen passenden Compiler zu konfigurieren.",
+          "description": "Eine Programmiersprache hinzufügen",
+          "save": "Sprache erstellen",
+          "title": "Sprache erstellen"
+        },
+        "description": "Beschreibung",
+        "edit": {
+          "description": "Werte der Programmiersprache aktualisieren",
+          "save": "Sprache aktualisieren",
+          "title": "Sprache bearbeiten"
+        },
+        "general": "Allgemein",
+        "name": "Name",
+        "nameRequired": "Name ist erforderlich",
+        "nameMaxLength": "Name darf maximal 200 Zeichen lang sein",
+        "descriptionRequired": "Beschreibung ist erforderlich",
+        "descriptionMaxLength": "Beschreibung darf maximal 2000 Zeichen lang sein",
+        "characters": "{{count}}/2000 Zeichen"
+      },
+      "search": "Nach Sprache suchen",
+      "snackbar": {
+        "createError": "{{name}} konnte nicht hinzugefügt werden, bitte versuche es erneut",
+        "createSuccess": "{{name}} wurde erfolgreich hinzugefügt",
+        "noIdError": "Die Sprache konnte nicht aktualisiert werden, da keine ID vorhanden ist. Versuche es später erneut oder kontaktiere einen Admin",
+        "updateError": "{{name}} konnte nicht aktualisiert werden, bitte versuche es erneut",
+        "updateSuccess": "{{name}} wurde erfolgreich aktualisiert"
+      },
+      "table": {
+        "active": "Aktiv",
+        "description": "Beschreibung",
+        "edit": "Bearbeiten",
+        "error": {
+          "loadingLanguages": "Fehler beim Laden der Sprachen."
+        },
+        "inactive": "Inaktiv",
+        "name": "Sprachname",
+        "noLanguages": "Keine Sprachen verfügbar.",
+        "status": "Status"
+      },
+      "resetFilter": "Filter zurücksetzen",
+      "title": "Programmiersprachen"
+    }
+  },
+  "api": {
+    "error": "Ein unerwarteter Fehler ist aufgetreten.",
+    "ws": {
+      "connected": "Mit der Plattform verbunden – es kann losgehen.",
+      "disconnected": "Verbindung zur Plattform verloren – erneuter Verbindungsversuch..."
+    }
+  },
+  "appName": "DevDojo",
+  "appSlogan": "Master code",
+  "appTitle": "DevDojo",
+  "changeLanguage": "Sprache ändern",
+  "code": {
+    "alreadyComplete": "Da du die Aufgabe bereits abgeschlossen hast, kannst du sie nicht erneut speichern",
+    "compile": "Kompilieren und Prüfen",
+    "completed": "Der Task wurde erfolgreich abgeschlossen.",
+    "completeDialog": {
+      "close": "Schließen",
+      "next": "Nächste Aufgabe",
+      "noTasks": "Es gibt keine weiteren Aufgaben in dieser Programmiersprache.",
+      "score": "{{ score }} Punkte wurden deinem Konto gutgeschrieben.",
+      "taskPage": "Zurück zu den Aufgaben",
+      "title": "Aufgabe abgeschlossen",
+      "rateTask": "Bewerte diese Aufgabe",
+      "submitRating": "Bewertung absenden",
+      "ratingEmpty": "Wähle 1–5 Sterne",
+      "ratingValue": "{{rating}}/5",
+      "nextTask": "Nächste Aufgabe"
+    },
+    "edit": "Task bearbeiten",
+    "notCompleted": "Der Task wurde noch nicht abgeschlossen.",
+    "snackbar": {
+      "compileCode": "Der Code wurde erfolgreich kompiliert und die Tests wurden durchgeführt.",
+      "compileCodeError": "Bei der Kompilierung des Codes ist ein Fehler aufgetreten. Bitte versuche es später erneut.",
+      "compileCodeRateLimit": "Sie haben die maximale Anzahl von Anfragen überschritten. Bitte warten Sie einen Moment.",
+      "compileCodeWarning": "Der Code wurde erfolgreich kompiliert, aber einige Tests sind fehlgeschlagen.",
+      "noCodeChange": "Es wurden keine Änderungen am Code vorgenommen.",
+      "saveCodeChange": "Der Code wurde erfolgreich gespeichert.",
+      "saveCodeChangeError": "Beim Speichern des Code-Status ist ein Fehler aufgetreten. Bitte versuche es später erneut."
+    }
+  },
+  "codeEditor": {
+    "defaultValue": "//Gib hier deinen Code ein"
+  },
+  "codeLangauge": {
+    "addLanguage": "Neue Sprache hinzufügen",
+    "addLanguageModal": {
+      "cancel": "Abbrechen",
+      "descriptionLabel": "Sprachbeschreibung",
+      "nameLabel": "Sprachname",
+      "save": "Speichern",
+      "title": "Neue Sprache hinzufügen"
+    },
+    "error": "Fehler beim Laden der Sprache",
+    "noLanguages": "Keine Sprachen verfügbar"
+  },
+  "compiler": {
+    "detail": {
+      "chart": {
+        "cpu": "CPU-Auslastung (%)",
+        "memory": "Speicherauslastung (%)"
+      },
+      "cores": "CPU-Kerne: {{ count }}",
+      "memory": "Speicher: {{ count }} MB",
+      "tasks": "Aufgaben: {{ count }}"
+    },
+    "overview": {
+      "compiler": "Compiler",
+      "cpu": "CPU",
+      "last": "Zuletzt gemeldet",
+      "memory": "Speicher",
+      "uptime": "Laufzeit"
+    }
+  },
+  "current": "Aktuell sollte es auf '{{lng}}' sein",
+  "dashboard": {
+    "continueTaskCard": {
+      "continueButton": "Fortsetzen",
+      "error": "Fehler beim Laden der Aufgaben.",
+      "newTaskButton": "Neue Aufgabe",
+      "noTaskDescription": "Du hast noch keine Aufgabe begonnen. Starte jetzt mit deiner ersten Programmieraufgabe!",
+      "noTaskTitle": "Bereit für deine erste Aufgabe?",
+      "startFirstTask": "Erste Aufgabe starten",
+      "title": "Weitermachen?"
+    },
+    "chart": {
+      "totalScore": "Gesamtpunktzahl",
+      "completion": "Abschluss",
+      "bestLanguage": "Beste Programmiersprache",
+      "performanceRanking": "Leistungsrangliste",
+      "completionByLanguage": "Fortschritt nach Programmiersprache"
+    },
+    "selectLanguage": "Wähle diese Sprache aus, um fortzufahren",
+    "usersOnline": {
+      "one": "Derzeit ist {{count}} Nutzer online",
+      "other": "Derzeit sind {{count}} Nutzer online"
+    }
+  },
+  "dashboardPage": {
+    "title": "Dashboard",
+    "greeting": "Hallo, {{name}}"
+  },
+  "difficulty": {
+    "easy": "Einfach",
+    "hard": "Schwierig",
+    "medium": "Mittel"
+  },
+  "error": {
+    "email": {
+      "alreadyExists": "Diese E-Mail-Adresse ist bereits registriert.",
+      "invalidType": "Bitte gib eine gültige E-Mail-Adresse ein.",
+      "required": "E-Mail ist erforderlich."
+    },
+    "loadingTasks": "Fehler beim Laden der Aufgaben.",
+    "login": {
+      "connectionError": "Verbindungsfehler. Bitte überprüfe deine Internetverbindung.",
+      "defaultError": "Ein unbekannter Fehler ist beim Login aufgetreten. Bitte versuche es später erneut.",
+      "invalidCredentials": "Ungültige Anmeldedaten. Bitte überprüfe E-Mail und Passwort."
+    },
+    "password": {
+      "needLowercase": "Das Passwort muss mindestens einen Kleinbuchstaben enthalten.",
+      "needOneNumber": "Das Passwort muss mindestens eine Zahl enthalten.",
+      "needSpecialCharacter": "Das Passwort muss mindestens ein Sonderzeichen enthalten.",
+      "needUppercase": "Das Passwort muss mindestens einen Großbuchstaben enthalten.",
+      "notMatch": "Die Passwörter stimmen nicht überein.",
+      "required": "Passwort ist erforderlich.",
+      "weak": "Das Passwort ist zu schwach."
+    },
+    "task": {
+      "description": {
+        "maxLength": "Die Beschreibung muss mindestes {{maxLength}} Zeichen lang sein",
+        "minLength": "Die Buchstabe darf maximal {{minLenght}} Zeichen lang sein"
+      },
+      "difficulty": {
+        "required": "Es muss ein Schwierigkeitslevel gewählt werden"
+      },
+      "inputTypes": {
+        "atLeastOne": "Es muss mindestens ein Input Type vorhanden sein",
+        "required": "Es muss ein Input Typ eingegeben werden"
+      },
+      "inputValue": {
+        "required": "Eingabewert ist erforderlich"
+      },
+      "outputType": {
+        "required": "Es muss ein Datentyp für die Rückgabe eingegeben werden"
+      },
+      "outputValue": {
+        "required": "Es muss ein Ausgabewert eingegeben werden"
+      },
+      "programmingLanguage": {
+        "required": "Es muss eine Programmiersprache gewählt werden"
+      },
+      "title": {
+        "maxLength": "Der Titel darf höchstens {{maxLength}} Zeichen lang sein",
+        "minLength": "Der Titel muss mindestens {{minLength}} Zeichen lang sein"
+      },
+      "tags": {
+        "unique": "Tags müssen eindeutig sein",
+        "invalidFormat": "Tags dürfen nur Buchstaben, Zahlen, Bindestriche und Unterstriche enthalten",
+        "maxLenght": "Jeder Tag darf höchstens {{maxLength}} Zeichen lang sein"
+      },
+      "unitTests": {
+        "atLeastOne": "Es ist mindestens ein Unit-Test erforderlich"
+      },
+      "value": {
+        "required": "Ein Wert muss angegeben werden"
+      },
+      "variant": {
+        "required": "Es muss eine Variante ausgewählt werden"
+      }
+    },
+    "username": {
+      "required": "Benutzername ist erforderlich.",
+      "maxLength": "Benutzername darf höchstens {{maxLength}} Zeichen lang sein.",
+      "minLength": "Benutzername muss mindestens {{minLength}} Zeichen lang sein."
+    }
+  },
+  "exercise": {
+    "title": "Übung"
+  },
+  "exerciseTable": {
+    "difficulty": "Schwierigkeit",
+    "rating": "Bewertung",
+    "head": {
+      "complete": "Bearbeitet",
+      "difficulty": "Schwierigkeit",
+      "exercise": "Aufgaben",
+      "tags": "Tags"
+    },
+    "noFilterTasks": "Für den Filter wurden keine Aufgaben gefunden.",
+    "noTasks": "Es sind keine Aufgaben verfügbar.",
+    "resetFilter": "Filter zurücksetzen",
+    "search": "Suche",
+    "showFinished": "Abgeschlossene Aufgaben anzeigen",
+    "status": "Status",
+    "task": "Aufgabe"
+  },
+  "home": "Startseite",
+  "label": {
+    "active": "Aktive",
+    "create": "Erstellen",
+    "description": "Beschreibung",
+    "difficulty": "Schwierigkeit",
+    "email": "E-Mail",
+    "outputType": "Ausgabe Datentyp",
+    "password": "Passwort",
+    "passwordConfirm": "Passwort bestätigen",
+    "programmingLanguage": "Programmiersprache",
+    "save": "Speichern",
+    "selectTags": "Tags auswählen",
+    "title": "Tilte",
+    "type": "Datentyp",
+    "username": "Username"
+  },
+  "languages": {
+    "english": "Englisch",
+    "german": "Deutsch",
+    "unknown": "Unbekannt"
+  },
+  "loading": "Lade",
+  "LocaleSwitcher": {
+    "de": "Deutsch",
+    "en": "Englisch",
+    "error": "Fehler beim Ändern der Sprache, bitte später erneut versuchen",
+    "success": "Sprache erfolgreich geändert"
+  },
+  "login": "Login",
+  "loginPage": {
+    "buttonText": "Einloggen",
+    "title": "DevDojo Login",
+    "hint": {
+      "title": "Hinweis zur Anmeldung",
+      "how": "Die Anmeldung ist ausschließlich mit HdM-Zugangsdaten (E-Mail oder Kürzel) möglich.",
+      "data": "Die Zugangsdaten werden verschlüsselt über das zentrale HdM-LDAP geprüft. Es erfolgt keine Speicherung von Passwörtern oder Zugangsdaten durch diese Anwendung."
+    }
+  },
+  "logout": "Logout",
+  "menu": "Menü",
+  "navigation": {
+    "admin": "Admin",
+    "dashboard": "Dashboard",
+    "language": "Sprache",
+    "main": "Übersicht",
+    "quickSettings": "Schnelleinstellungen",
+    "scoreboard": "Bestenliste",
+    "settings": "Einstellungen",
+    "stats": "Statistik",
+    "tasks": "Aufgaben",
+    "toSettings": "Weitere Einstellungen",
+    "professor": "Professor"
+  },
+  "notFound": {
+    "buttonText": "Zur Startseite zurück",
+    "description": "Vielleicht hast du dich vertippt oder die Seite existiert nicht mehr.",
+    "header": "Oops! Die Seite wurde nicht gefunden."
+  },
+  "notConnected": {
+    "header": "Verbindung zur Plattform verloren.",
+    "line1": "Die Verbindung wurde unterbrochen.",
+    "line2": "Bitte versuche es später erneut."
+  },
+  "programmingLanguage": {
+    "java": "Java",
+    "js": "Java Script",
+    "python": "Python"
+  },
+  "scoreboard": {
+    "player": "Spieler",
+    "position": "Position",
+    "private": "Dein Profil ist derzeit privat und daher nicht im Scoreboard sichtbar. Du kannst das in deinen Profileinstellungen ändern.",
+    "rank": {
+      "label": "Dein Rang",
+      "loading": "Rang wird geladen…"
+    },
+    "points": {
+      "label": "Punkte"
+    },
+    "ranking": "{{name}} Rangliste",
+    "searchPlayer": "Spieler suchen",
+    "title": "Rangliste",
+    "subtitle": "Deine aktuelle Platzierung",
+    "subtitleNoRank": "Schließe Aufgaben ab, um Punkte zu erhalten",
+    "noPlayersFound": "Keine Spieler gefunden"
+  },
+  "settings": {
+    "appearance": {
+      "title": "Erscheinungsbild"
+    },
+    "profile": {
+      "title": "Profil",
+      "name": "Name",
+      "email": "E-Mail",
+      "role": "Rolle",
+      "lastLogin": "Letzte Anmeldung",
+      "publicOption": "Profil sichtbar",
+      "privateOption": "Profil sichtbar",
+      "publicError": "Die Profil-Sichtbarkeit konnte nicht aktualisiert werden. Bitte versuche es erneut.",
+      "publicHint": "Wenn dein Profil öffentlich ist, können andere Nutzer deinen Namen und deine Position in der Bestenliste sehen.",
+      "public": "Öffentlich",
+      "private": "Privat"
+    },
+    "title": "Einstellungen"
+  },
+  "startPage": {
+    "accordion1Description": "DevDojo ist eine Plattform mit Ressourcen und Tools, um Entwickler beim Verbessern ihrer Fähigkeiten zu unterstützen.",
+    "accordion1Title": "Warum sollte ich DevDojo nutzen?",
+    "accordion2Description": "Eine Plattform mit Programmiersprachen und Technologien, um effektiv zu lernen.",
+    "accordion2Title": "Was ist DevDojo?",
+    "accordion3Description": "DevDojo wird von einem erfahrenen Entwicklerteam betrieben, das wertvolle Inhalte erstellt.",
+    "accordion3Title": "Wer betreibt DevDojo?",
+    "card1Description": "Java ist eine vielseitige Sprache für Unternehmensanwendungen, mobile Apps und Webentwicklung. Sie ist für ihre Portabilität bekannt.",
+    "card1Title": "Java",
+    "card2Description": "Python ist eine einfach zu erlernende Sprache, ideal für Webentwicklung und Automatisierung. Sie hat eine große Community und viele Bibliotheken.",
+    "card2Title": "Python",
+    "card3Description": "JavaScript ist eine dynamische Sprache für interaktive Websites und Webanwendungen. Sie wird häufig in der Webentwicklung eingesetzt.",
+    "card3Title": "JavaScript",
+    "description": "DevDojo ist eine Plattform zum Lernen von Programmiersprachen und Webentwicklung. Tritt bei und verbessere deine Fähigkeiten.",
+    "login": "Jetzt einloggen",
+    "review1Name": "Computerr",
+    "review1Text": "DevDojo hat mir geholfen, meine Programmierfähigkeiten zu verbessern.",
+    "review2Name": "Dwaine Dibbs",
+    "review2Text": "DevDojo bietet Ressourcen für Anfänger und erfahrene Entwickler.",
+    "review3Name": "James",
+    "review3Text": "Eine ausgezeichnete Plattform mit hilfreichen Tutorials und einer unterstützenden Community.",
+    "slogan": "Deine Plattform zum Lernen von Programmiersprachen und Webentwicklung.",
+    "title": "DevDojo",
+    "titleReviews": "Bewertungen",
+    "titleTechnologies": "Technologien"
+  },
+  "taskPageCreate": {
+    "cannotCreate": "Task konnte nicht erstellt werden",
+    "code": {
+      "complete": "Vollständige Implementierung",
+      "template": "Vorlage als Ausgangspunkt",
+      "title": "Implementierung des Codes"
+    },
+    "compile": "Kompilieren",
+    "createTask": "Aufgabe erstellen",
+    "editTask": "Aufgabe bearbeiten",
+    "allTestsFailed": "Task kann nur gespeichert werden, wenn alle Tests erfolgreich sind.",
+    "allTestsPassed": "Alle Tests erfolgreich – Task speicherbar.",
+    "test": {
+      "add": "Weiteren Testfall hinzufügen",
+      "addInput": "Weitere Eingabe hinzufügen",
+      "errorMessage": "Fehlermeldung",
+      "errorType": "Fehlertyp",
+      "input": "Eingabewert",
+      "output": "Ausgabewert",
+      "outputType": "Ausgabetyp",
+      "title": "Testfall {{ number }}"
+    },
+    "tests": "Methoden-Unit-Tests",
+    "value": {
+      "output": "Ausgabe",
+      "throwable": "Fehler (Throwable)"
+    }
+  },
+  "tasks": {
+    "difficulty": "Schwierigkeit",
+    "rating": "Bewertung",
+    "infoboxCreateTask": {
+      "description": "Du hast die Berechtigung, weitere Aufgaben für diese Programmiersprache hinzuzufügen. Du kannst neue Aufgaben im folgenden Bereich erstellen:",
+      "link": "Aufgabenverwaltung"
+    },
+    "noFilterTasks": "Für die aktuellen Filter wurden keine Aufgaben gefunden.",
+    "noTasks": "Es sind keine Aufgaben verfügbar.",
+    "progress": {
+      "status": "{{completed}} von {{total}} abgeschlossen",
+      "title": "Fortschritt"
+    },
+    "resetFilter": "Filter zurücksetzen",
+    "search": "Nach Name oder Beschreibung suchen",
+    "showFinished": "Abgeschlossene Aufgaben anzeigen",
+    "status": "Status",
+    "task": "Aufgabe",
+    "title": "Aufgaben"
+  },
+  "tasksPage": {
+    "createdSuccessful": "Die Aufgabe wurde erfolgreich erstellt",
+    "editedSuccessful": "Die Aufgabe wurde erfolgreich aktualisiert",
+    "errorTaskCreate": "There was an error while creating the task",
+    "errorTaskEdit": "There was an error while editing the task",
+    "title": "Übungsaufgaben"
+  },
+  "unitTest": {
+    "actualOutput": "Tatsächliche Ausgabe:",
+    "compileTime": "Kompilierzeit:",
+    "errors": "Fehler:",
+    "fail": "Fehlgeschlagen",
+    "headline": "Test {{number}}",
+    "idle": "Nicht ausgeführt",
+    "ms": "{{ms}}ms",
+    "noResult": "Kein Ergebnis für diesen Test verfügbar.",
+    "pass": "Bestanden",
+    "runTime": "Ausführungszeit:",
+    "title": "Unit-Tests"
+  },
+  "welcome": "Diese Gut",
+  "professor": {
+    "overview": {
+      "title": "Professorenübersicht"
+    }
+  },
+  "management": {
+    "overview": {
+      "tasks": {
+        "title": "Aufgabenverwaltung",
+        "description": "Verwalte alle Aufgaben und füge neue Aufgaben hinzu"
+      }
+    },
+    "tasks": {
+      "description": "Verwalte alle verfügbaren Aufgaben und füge neue hinzu",
+      "title": "Aufgaben",
+      "table": {
+        "active": "Aktiv",
+        "difficulty": "Schwierigkeit",
+        "edit": "Bearbeiten",
+        "inactive": "Inaktiv",
+        "name": "Name"
+      }
+    }
+  }
+}

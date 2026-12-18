@@ -1,0 +1,105 @@
+stages:
+  - renovate
+  - validate
+  - test
+  - package
+  - deploy
+
+renovate:
+  stage: renovate
+  image: renovate/renovate:latest
+  variables:
+    RENOVATE_PLATFORM: 'gitlab'
+    RENOVATE_ENDPOINT: 'https://gitlab.mi.hdm-stuttgart.de/api/v4'
+    LOG_LEVEL: 'debug'
+  script:
+    - renovate "$CI_PROJECT_PATH"
+  rules:
+    - if: '$RUN_RENOVATE == "true"'
+
+sast:
+  stage: test
+include:
+  - template: Security/SAST.gitlab-ci.yml
+
+prettier:
+  image: node:23
+  stage: validate
+  script:
+    - npm install
+    - npx prettier . --check
+
+eslint:
+  image: node:23
+  stage: validate
+  script:
+    - npm install
+    - npm run eslint
+
+i18n:
+  image: node:23
+  stage: validate
+  script:
+    - npm install
+    - npx i18next-cli lint
+
+vitests:
+  image: node:23
+  stage: test
+  script:
+    - npm install
+    - npm run test
+  artifacts:
+    paths:
+      - test-results/junit.xml
+    reports:
+      junit: test-results/junit.xml
+
+package:
+  stage: package
+  image: node:20
+  script:
+    - echo 'Starting Node.js Package Stage'
+    - echo "Extracting version from package.json"
+    - VERSION=$(node -p "require('./package.json').version")
+    - echo $VERSION > version.txt
+  artifacts:
+    paths:
+      - version.txt
+
+docker-deploy:
+  stage: deploy
+  image:
+    name: quay.io/buildah/stable:latest
+    entrypoint: ['']
+  variables:
+    BUILDAH_FORMAT: docker
+    BUILDAH_ISOLATION: chroot
+  script:
+    - echo "Reading version from file"
+    - VERSION=$(cat version.txt)
+    - echo "VERSION=$VERSION"
+    - export STORAGE_DRIVER=vfs
+    - echo "$CI_REGISTRY_PASSWORD" | buildah login -u "$CI_REGISTRY_USER"
+      --password-stdin "$CI_REGISTRY"
+    - |
+      if [[ "$CI_COMMIT_BRANCH" == "development" ]]; then
+        TAG="dev-${CI_COMMIT_SHORT_SHA}"
+        echo "Deploying development image with tag: $TAG"
+        buildah bud -t "$CI_REGISTRY_IMAGE:$TAG" -f Dockerfile .
+        buildah push "$CI_REGISTRY_IMAGE:$TAG"
+      else
+        echo "Deploying release image with tags: $VERSION and latest"
+        buildah bud -t "$CI_REGISTRY_IMAGE:$VERSION" -t "$CI_REGISTRY_IMAGE:latest" -f Dockerfile .
+        buildah push "$CI_REGISTRY_IMAGE:$VERSION"
+        buildah push "$CI_REGISTRY_IMAGE:latest"
+      fi
+  only:
+    - main
+    - development
+  needs:
+    - job: package
+      artifacts: true
+  artifacts:
+    reports:
+      dotenv: version.env

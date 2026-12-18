@@ -1,0 +1,531 @@
+{
+  "accessDenided": {
+    "buttonText": "Back to homepage",
+    "description": "You do not have permission to view this page.",
+    "header": "Access denied"
+  },
+  "admin": {
+    "compiler": {
+      "cpu": "CPU: {{cpuUsagePercent}}% with {{cpuCores}} cores",
+      "infobox": {
+        "add": "Compilers can be added. You can find more information at in the compiler: ",
+        "add_link": "Compiler documentation",
+        "implement": "How to develop new compilers can be found here: ",
+        "implement_link": "Implementation of a new compiler"
+      },
+      "lastUpdated_one": "Last updated {{count}} second ago",
+      "lastUpdated_other": "Last updated {{count}} seconds ago",
+      "ram": "RAM: {{memoryUsage}}% of {{memoryTotal}} MB",
+      "taskProcessed": " Processed tasks"
+    },
+    "overview": {
+      "userManagement": {
+        "description": "Manage all users, change user roles and deactivate or reactivate users",
+        "title": "User Management"
+      },
+      "compiler": {
+        "description": "Overview of compiler status information",
+        "title": "Compiler Status"
+      },
+      "docs": {
+        "description": "Opens the technical documentation on GitLab Pages",
+        "title": "Developer Documentation"
+      },
+      "gitlab": {
+        "description": "Open gitlab repository",
+        "title": "GitLab Repository"
+      },
+      "programmingLanguage": {
+        "description": "Manage all available programming languages and add new one",
+        "title": "Programming Languages"
+      },
+      "title": "Administration area"
+    },
+    "programmingLanguage": {
+      "create": "Create new language",
+      "missingCompilerWarning": "The following active languages do not have a compiler configured: {{languages}}. Please configure a suitable compiler.",
+      "dialog": {
+        "active": "The language is visible",
+        "close": "Close",
+        "create": {
+          "compilerHint": "Note: Remember to configure a suitable compiler for this new language afterwards.",
+          "description": "Add a programming language",
+          "save": "Create language",
+          "title": "Create language"
+        },
+        "description": "Description",
+        "edit": {
+          "description": "Updated values of the programming language",
+          "save": "Update language",
+          "title": "Edit language"
+        },
+        "general": "General",
+        "name": "Name",
+        "nameRequired": "Name is required",
+        "nameMaxLength": "Name must not exceed 200 characters",
+        "descriptionRequired": "Description is required",
+        "descriptionMaxLength": "Description must not exceed 2000 characters",
+        "characters": "{{count}}/2000 characters"
+      },
+      "search": "Search for language",
+      "snackbar": {
+        "createError": "Failed to add {{name}}, please try again",
+        "createSuccess": "Successfully added {{name}}",
+        "noIdError": "The language could not be updated because there is no id, try again later or contact an andmin",
+        "updateError": "Failed to update {{name}}, please try again",
+        "updateSuccess": "Successfully updated {{name}}"
+      },
+      "table": {
+        "active": "Active",
+        "description": "Description",
+        "edit": "Edit",
+        "error": {
+          "loadingLanguages": "Error loading languages."
+        },
+        "inactive": "Inactive",
+        "name": "Language name",
+        "noLanguages": "No languages available.",
+        "status": "Status"
+      },
+      "resetFilter": "Reset filter",
+      "title": "Programming Languages"
+    },
+    "userManagement": {
+      "updateModal": {
+        "edit": {
+          "title": "Edit user",
+          "description": "Update user role.",
+          "save": "Save"
+        },
+        "snackbar": {
+          "error": "Error loading user.",
+          "updateError": "Update failed.",
+          "selectionError": "Please select a role.",
+          "sameRoleError": "Role unchanged.",
+          "updateSuccess": "Role updated."
+        }
+      }
+    }
+  },
+  "api": {
+    "error": "An unexpected error occurred.",
+    "ws": {
+      "connected": "Connected to the platform — ready to go.",
+      "disconnected": "Platform connection lost — retrying..."
+    }
+  },
+  "appName": "DevDojo",
+  "appSlogan": "Master code",
+  "appTitle": "DevDojo",
+  "changeLanguage": "Change language",
+  "code": {
+    "alreadyComplete": "Since you have already completed the task, you cannot save it again",
+    "compile": "Compile and Check",
+    "completed": "The task was completed successfully.",
+    "completeDialog": {
+      "close": "Close",
+      "next": "Next task",
+      "noTasks": "There are no other tasks from this programming language",
+      "score": "{{ score }} points have been added to your account.",
+      "taskPage": "Back to tasks",
+      "title": "Task completed",
+      "rateTask": "Rate this task",
+      "submitRating": "Submit rating",
+      "ratingEmpty": "Select 1–5 stars",
+      "ratingValue": "{{rating}}/5",
+      "nextTask": "Next task"
+    },
+    "edit": "Edit this task",
+    "errorLog": {
+      "noErrors": "There are currently no errors.",
+      "title": "Errors"
+    },
+    "notCompleted": "The task has not been completed yet.",
+    "output": {
+      "title": "Logs and Errors"
+    },
+    "reset": "Reset code input",
+    "save": "Save current state",
+    "snackbar": {
+      "compileCode": "The code was successfully compiled and the tests were carried out.",
+      "compileCodeError": "An error has occurred during code compilation, try again later.",
+      "compileCodeRateLimit": "You have exceeded the maximum number of requests. Please wait a moment.",
+      "compileCodeWarning": "The code was successfully compiled, but some tests failed.",
+      "noCodeChange": "No changes have been made.",
+      "saveCodeChange": "The code was saved successfully.",
+      "saveCodeChangeError": "An error occurred while saving the code status, try again later."
+    },
+    "systemLog": {
+      "noLogs": "There are currently no logs available.",
+      "title": "Logs"
+    },
+    "unitTests": {
+      "title": "Unit Tests"
+    }
+  },
+  "codeEditor": {
+    "defaultValue": "//Enter your code here"
+  },
+  "codeLangauge": {
+    "addLanguage": "Add new language",
+    "addLanguageModal": {
+      "cancel": "Cancel",
+      "descriptionLabel": "Language Description",
+      "nameLabel": "Language Name",
+      "save": "Save",
+      "title": "Add New Language"
+    },
+    "error": "Error loading language",
+    "noLanguages": "No languages available"
+  },
+  "common": {
+    "clear": "Clear"
+  },
+  "compiler": {
+    "detail": {
+      "chart": {
+        "cpu": "CPU Usage (%)",
+        "memory": "Memory Usage (%)"
+      },
+      "cores": "CPU Cores: {{ count }}",
+      "memory": "Memory: {{ count }} MB",
+      "tasks": "Tasks: {{ count }}"
+    },
+    "overview": {
+      "compiler": "Compiler",
+      "cpu": "CPU",
+      "last": "Last reported",
+      "memory": "Memory",
+      "uptime": "Uptime"
+    }
+  },
+  "current": "It should currently be in '{{lng}}'",
+  "dashboard": {
+    "continueTaskCard": {
+      "continueButton": "Continue",
+      "error": "Error loading tasks.",
+      "newTaskButton": "New Task",
+      "noTaskDescription": "You haven't started any task yet. Begin now with your first programming challenge!",
+      "noTaskTitle": "Ready for your first task?",
+      "startFirstTask": "Start First Task",
+      "title": "Continue?"
+    },
+    "chart": {
+      "totalScore": "Total Score",
+      "completion": "Completion",
+      "bestLanguage": "Best Language",
+      "performanceRanking": "Performance Ranking",
+      "completionByLanguage": "Completion by Language"
+    },
+    "selectLanguage": "Select this language to continue",
+    "usersOnline": {
+      "one": "Currently {{count}} user is online",
+      "other": "Currently {{count}} users are online"
+    }
+  },
+  "dashboardPage": {
+    "title": "Dashboard",
+    "greeting": "Hello, {{name}}"
+  },
+  "difficulty": {
+    "easy": "Easy",
+    "hard": "Hard",
+    "medium": "Medium"
+  },
+  "email": "Email",
+  "role": "Role",
+  "close": "Close",
+  "error": {
+    "email": {
+      "invalidType": "Please enter a valid email address.",
+      "required": "Email is required."
+    },
+    "loadingTasks": "Error loading the tasks.",
+    "login": {
+      "connectionError": "Connection error. Please check your internet connection.",
+      "defaultError": "An unknown error occurred during login. Please try again later.",
+      "invalidCredentials": "Invalid credentials. Please check your email and password."
+    },
+    "password": {
+      "needLowercase": "Password must contain at least one lowercase letter.",
+      "needOneNumber": "Password must contain at least one number.",
+      "needSpecialCharacter": "Password must contain at least one special character.",
+      "needUppercase": "Password must contain at least one uppercase letter.",
+      "notMatch": "Passwords do not match.",
+      "required": "Password is required.",
+      "weak": "The password is too weak."
+    },
+    "task": {
+      "description": {
+        "maxLength": "The description must be at most {{maxLength}} characters long",
+        "minLength": "The description must be at least {{minLength}} characters long"
+      },
+      "difficulty": {
+        "required": "A difficulty level must be selected"
+      },
+      "inputTypes": {
+        "atLeastOne": "At least one input type is required",
+        "required": "An input type must be provided"
+      },
+      "inputValue": {
+        "required": "Input value is required."
+      },
+      "outputValue": {
+        "required": "An output value must be provided"
+      },
+      "programmingLanguage": {
+        "required": "A programming language must be selected"
+      },
+      "title": {
+        "maxLength": "The title must be at most {{maxLength}} characters long",
+        "minLength": "The title must be at least {{minLength}} characters long"
+      },
+      "tags": {
+        "unique": "Tags must be unique",
+        "invalidFormat": "Tags can only contain letters, numbers, hyphens and underscores",
+        "maxLenght": "Each tag must be at most {{maxLength}} characters long"
+      },
+      "unitTests": {
+        "atLeastOne": "At least one unit test is required"
+      },
+      "value": {
+        "required": "A value must be specified"
+      },
+      "variant": {
+        "required": "A variant must be selected"
+      }
+    },
+    "username": {
+      "required": "Username is required.",
+      "maxLength": "Username must be at shorter {{maxLength}} characters long.",
+      "minLength": "Username must be at least {{minLength}} characters long."
+    }
+  },
+  "exercise": {
+    "title": "Exercise"
+  },
+  "exerciseTable": {
+    "head": {
+      "complete": "Completed",
+      "difficulty": "Difficulty",
+      "exercise": "Exercises",
+      "tags": "Tags"
+    },
+    "search": "Search"
+  },
+  "home": "Home",
+  "label": {
+    "active": "Active",
+    "create": "Create",
+    "description": "Description",
+    "difficulty": "Difficulty",
+    "email": "Email",
+    "password": "Password",
+    "passwordConfirm": "Confirm password",
+    "programmingLanguage": "Programming Language",
+    "save": "Save",
+    "selectTags": "Select Tags",
+    "title": "Title",
+    "username": "Username"
+  },
+  "languages": {
+    "english": "English",
+    "german": "German",
+    "unknown": "Unknown"
+  },
+  "loading": "Loading...",
+  "LocaleSwitcher": {
+    "de": "German",
+    "en": "English",
+    "error": "Error changing the language, try again later",
+    "success": "Language successfully changed"
+  },
+  "login": "Login",
+  "loginPage": {
+    "buttonText": "Login",
+    "title": "DevDojo Login",
+    "hint": {
+      "title": "Login information",
+      "how": "Login is only possible using HdM credentials (email address or username).",
+      "data": "Credentials are verified securely via the central HdM LDAP. This application does not store any passwords or login credentials."
+    }
+  },
+  "logout": "Logout",
+  "menu": "Menu",
+  "navigation": {
+    "admin": "Admin",
+    "dashboard": "Dashboard",
+    "language": "Language",
+    "main": "Main overview",
+    "quickSettings": "Quick Settings",
+    "scoreboard": "Scoreboard",
+    "settings": "Settings",
+    "stats": "Statistics",
+    "tasks": "Tasks",
+    "management": "Management",
+    "toSettings": "More settings",
+    "professor": "Professor"
+  },
+  "notFound": {
+    "buttonText": "Back to homepage",
+    "description": "Maybe you mistyped the address or the page no longer exists.",
+    "header": "Oops! The page could not be found."
+  },
+  "notConnected": {
+    "header": "Connection to the platform lost.",
+    "line1": "The connection was interrupted.",
+    "line2": "Please try again later."
+  },
+  "register": "Register",
+  "roles": {
+    "guest": "Guest",
+    "user": "User",
+    "student": "Student",
+    "professor": "Professor",
+    "admin": "Admin"
+  },
+  "scoreboard": {
+    "player": "Player",
+    "position": "Position",
+    "private": "Your profile is currently private and therefore not visible in the scoreboard. You can change this in your profile settings.",
+    "rank": {
+      "label": "Your rank",
+      "loading": "Loading rank…"
+    },
+    "points": {
+      "label": "Points"
+    },
+    "ranking": "{{name}} Ranking",
+    "searchPlayer": "Search Player",
+    "title": "Scoreboard",
+    "subtitle": "Your current ranking",
+    "subtitleNoRank": "Complete tasks to earn points",
+    "noPlayersFound": "No players were found"
+  },
+  "settings": {
+    "appearance": {
+      "title": "Appearance"
+    },
+    "profile": {
+      "title": "Profile",
+      "name": "Name",
+      "email": "Email",
+      "role": "Role",
+      "lastLogin": "Last login",
+      "publicOption": "Profile visible",
+      "privateOption": "Profile visible",
+      "publicError": "Could not update profile visibility. Please try again.",
+      "publicHint": "If your profile is public, other users can see your name and your position in the leaderboard.",
+      "public": "Public",
+      "private": "Private"
+    },
+    "title": "Settings"
+  },
+  "taskPageCreate": {
+    "cannotCreate": "Task could not be created.",
+    "code": {
+      "complete": "The finished, functioning implemntation",
+      "template": "The template as a starting point",
+      "title": "Implementation of code"
+    },
+    "compile": "Compile",
+    "createTask": "Create Task",
+    "editTask": "Edit Task",
+    "allTestsFailed": "Task can only be saved when all tests pass.",
+    "allTestsPassed": "All tests passed – task can be saved.",
+    "test": {
+      "add": "Add another test case",
+      "addInput": "Add another input",
+      "errorMessage": "Message of error",
+      "errorType": "Type of error",
+      "input": "Input value",
+      "output": "Output Value",
+      "outputType": "Output type",
+      "title": "Test case {{ number }}"
+    },
+    "tests": "Method unit tests",
+    "value": {
+      "output": "Output",
+      "throwable": "Throwable"
+    }
+  },
+  "tasks": {
+    "difficulty": "Difficulty",
+    "rating": "Rating",
+    "infoboxCreateTask": {
+      "description": "You ahave the permissions to add further tasks for the progrmming language. You can add further tasks in the pannel:",
+      "link": "Task management"
+    },
+    "noFilterTasks": "No tasks were found for the filter.",
+    "noTasks": "There were no tasks available.",
+    "progress": {
+      "status": "{{completed}} of {{total}} completed",
+      "title": "Progress"
+    },
+    "resetFilter": "Reset task filter",
+    "search": "Search by name or description",
+    "showFinished": "Show completed tasks",
+    "status": "Status",
+    "task": "Task",
+    "title": "Tasks"
+  },
+  "tasksPage": {
+    "createdSuccessful": "The task was created successfully",
+    "editedSuccessful": "The task was updated successfully",
+    "errorTaskCreate": "There was an error while creating the task",
+    "errorTaskEdit": "There was an error while editing the task",
+    "title": "Exercise"
+  },
+  "unitTest": {
+    "actualOutput": "Actual Output:",
+    "compileTime": "Compile Time:",
+    "errors": "Errors:",
+    "logs": "Logs:",
+    "expectedError": "Error Expected",
+    "expectedValue": "Value Expected",
+    "fail": "Failed",
+    "headline": "Test {{number}}",
+    "idle": "Not Run",
+    "ms": "{{ms}}ms",
+    "noResult": "No result available for this test.",
+    "pass": "Passed",
+    "runTime": "Run Time:",
+    "title": "Unit Tests"
+  },
+  "welcome": "This is good",
+  "professor": {
+    "overview": {
+      "title": "Professor Area"
+    }
+  },
+  "management": {
+    "users": {
+      "title": "Users",
+      "noUsers": "No matching users.",
+      "table": {
+        "active": "Active",
+        "inactive": "Inactive",
+        "role": "Role",
+        "username": "Username",
+        "email": "Email"
+      }
+    },
+    "overview": {
+      "tasks": {
+        "title": "Task Management",
+        "description": "Manage all tasks and add new tasks"
+      }
+    },
+    "tasks": {
+      "description": "Manage all available tasks and add new one",
+      "title": "Tasks",
+      "table": {
+        "active": "Active",
+        "difficulty": "Difficulty",
+        "edit": "Edit",
+        "inactive": "Inaktiv",
+        "name": "Name"
+      }
+    }
+  }
+}

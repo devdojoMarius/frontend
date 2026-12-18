@@ -1,0 +1,25 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended"],
+  "dependencyDashboard": true,
+  "labels": ["dependencies"],
+  "enabledManagers": ["npm", "dockerfile", "gitlabci"],
+  "customManagers": [
+    {
+      "customType": "regex",
+      "managerFilePatterns": ["/^\\.gitlab-ci\\.yml$/"],
+      "matchStrings": [
+        "BASE_IMAGE:\\s*\"(?<depName>[^:]+):(?<currentValue>[^\"]+)\""
+      ],
+      "datasourceTemplate": "docker"
+    }
+  ],
+  "baseBranchPatterns": ["development"],
+  "packageRules": [
+    {
+      "matchManagers": ["npm"],
+      "groupName": "Node.js dependencies",
+      "schedule": ["before 2am on monday"]
+    }
+  ]
+}
